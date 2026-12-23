@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  dialog {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(15 23 42 / 0);
+    transition:
+      background-color 180ms ease,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    background-color: rgb(15 23 42 / 0.5);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(0.25rem) scale(0.98);
+    }
+
+    dialog[open]::backdrop {
+      background-color: rgb(15 23 42 / 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.01ms;
+  }
+}
