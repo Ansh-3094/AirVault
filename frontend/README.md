@@ -50,8 +50,22 @@ src/
 
 `src/config/business.js` contains company identity, ABN, phone, and navigation
 configuration. Add the verified business phone there to enable the `tel:` link.
-Navigation currently uses in-page anchors because the starter project has no
-client-side routing dependency.
+The public website, user panel, and web admin use the `#overview`, `#account`,
+and `#admin` hash routes. Authentication requests use `VITE_API_URL`, which
+defaults to `http://localhost:4000`.
+
+## Backend setup
+
+From `backend/`, copy `.env.example` to `.env`, set `MONGO_URI` and a
+`JWT_SECRET` of at least 32 characters, then run:
+
+```sh
+npm install
+npm run dev
+```
+
+Public registration creates user accounts; admin accounts must be assigned the
+admin role through a trusted MongoDB connection.
 
 ### Component APIs
 

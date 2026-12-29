@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { business, navigationLinks } from "./config/business.js";
 import Footer from "./components/layout/Footer.jsx";
 import Header from "./components/layout/Header.jsx";
@@ -6,19 +6,45 @@ import StickyCallButton from "./components/layout/StickyCallButton.jsx";
 import Button from "./components/ui/Button.jsx";
 import Input from "./components/ui/Input.jsx";
 import Modal from "./components/ui/Modal.jsx";
+import AuthWorkspace from "./workspaces/AuthWorkspace.jsx";
 
 function App() {
   const [isBusinessDetailsOpen, setIsBusinessDetailsOpen] = useState(false);
+  const [route, setRoute] = useState(window.location.hash || "#overview");
+  const [auth, setAuth] = useState(null);
+
+  useEffect(() => {
+    function syncRoute() {
+      setRoute(window.location.hash || "#overview");
+    }
+
+    window.addEventListener("hashchange", syncRoute);
+    return () => window.removeEventListener("hashchange", syncRoute);
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Header
+        activeRoute={route}
         brandName={business.brandName}
-        ctaHref="#contact"
-        ctaLabel="Trade enquiry"
-        navigationLinks={navigationLinks}
+        ctaHref="#account"
+        ctaLabel="Sign in"
+        navigationLinks={[
+          ...navigationLinks,
+          { label: "User panel", href: "#account" },
+          { label: "Web admin", href: "#admin" },
+        ]}
       />
 
+      {route === "#account" || route === "#admin" ? (
+        <AuthWorkspace
+          auth={auth}
+          isAdmin={route === "#admin"}
+          onAuthenticate={setAuth}
+          onLogout={() => setAuth(null)}
+        />
+      ) : (
+        <>
       <main
         className="mx-auto max-w-7xl px-5 py-14 pb-28 sm:px-8 sm:py-20 lg:px-12"
         id="overview"
@@ -121,6 +147,8 @@ function App() {
           )}
         </dl>
       </Modal>
+        </>
+      )}
     </div>
   );
 }
